@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AAQ HRMS — People. Payroll. Performance.">
+  <title>Organization · AAQ HRMS</title>
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/card.css">
+
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginView" class="login-view hidden">
+  <div class="login-form-wrap">
+    <div class="login-card">
+      <div class="login-card-head login-card-head-center">
+        <img src="./logo.png" alt="AAQ" class="login-card-logo login-card-logo-lg">
+        <div class="login-brand-name dark">AAQ HRMS</div>
+        <div class="login-brand-sub dark">HRMS &amp; ESS Platform</div>
+      </div>
+      <div id="loginAlert" class="alert hidden"></div>
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="loginEmail">Email / EMP Code</label>
+          <div class="input-icon"><i class="fa-solid fa-envelope"></i>
+            <input id="loginEmail" type="text" placeholder="you@company.com ya EMP-0001" autocomplete="username" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <div class="input-icon"><i class="fa-solid fa-lock"></i>
+            <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block login-submit" type="submit">
+          <span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+    </div>
+    <div class="login-copy">© 2026 AAQ Solutions</div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="app-shell hidden">
+  <div class="india-strip"></div>
+  <div id="sidebarOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:55"></div>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="mark"><i class="fa-solid fa-users-gear"></i></span>
+      <span>AAQ HRMS<small>HRMS &amp; ESS</small></span>
+    </div>
+    <nav class="nav" id="sidebarNav"></nav>
+    <div class="sidebar-foot">People. Payroll. Performance.<br>© 2026 AAQ Solutions</div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-toggle" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="crumb">AAQ HRMS / <b id="crumbNow">Workspace</b></div>
+        <div class="top-search hidden" id="topEmpSearchWrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="topEmpSearch" list="topEmpList" placeholder="EMP Code / Name search (e.g. EMP-0001)..." autocomplete="off">
+          <datalist id="topEmpList"></datalist>
+          <button type="button" class="top-search-go" id="topEmpSearchBtn" title="Employee 360 kholein">Go</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-wrap" id="notifWrap">
+          <button class="icon-btn notif-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i><span class="notif-badge hidden" id="notifBadge">0</span>
+          </button>
+          <div class="notif-panel hidden" id="notifPanel">
+            <div class="notif-head">
+              <b><i class="fa-solid fa-bell"></i> Notifications</b>
+              <button class="notif-link" id="notifMarkAll" type="button">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+            <div class="notif-foot">
+              <button class="notif-link" id="notifViewAll" type="button">Open Notifications →</button>
+            </div>
+          </div>
+        </div>
+        <div class="clock" id="clock">--</div>
+        <span class="role-chip" id="roleChip">ADMIN</span>
+        <div class="user-chip"><span class="avatar" id="userInitial">A</span><span id="userName">User</span></div>
+        <button class="icon-btn" id="themeBtn" title="Theme badlein"><i class="fa-solid fa-moon"></i></button>
+        <button class="btn btn-sm btn-danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="modalRoot"></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

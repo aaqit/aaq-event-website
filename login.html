@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AAQ HRMS · Opening…</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#e2e8f0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;text-align:center;padding:24px}
+    a{color:#a5b4fc}
+    .box{max-width:460px}
+    h1{font-size:20px;margin:0 0 8px}
+    p{color:#94a3b8;font-size:13px;line-height:1.6}
+  </style>
+  <script>
+    /* file:// se kholein to root single-file app; server/hosting par modular index */
+    if (location.protocol === 'file:') location.replace('../AAQ-HRMS.html');
+    else location.replace('./index.html');
+  </script>
+</head>
+<body>
+  <div class="box">
+    <h1>AAQ HRMS</h1>
+    <p>Login page open ho raha hai… Agar redirect na ho to niche link kholein.</p>
+    <p><a href="./index.html">HRMS App (index.html)</a> · <a href="../AAQ-HRMS.html">Single-file App (AAQ-HRMS.html)</a></p>
+  </div>
+</body>
+</html>

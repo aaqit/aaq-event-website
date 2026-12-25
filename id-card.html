@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Employee ID Card - AAQ HRMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+/* AAQ HRMS — shared ID Card design (HRMS module + standalone pages) */
+.hcard {
+  --hc-ink:#0F172A;
+  --hc-indigo:#4F46E5;
+  --hc-muted:#64748B;
+  width:100%;
+  max-width:460px;
+  margin:0 auto;
+  background:linear-gradient(145deg,#FFFFFF 0%,#F8FAFC 100%);
+  color:var(--hc-ink);
+  border:1px solid #CBD5E1;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 16px 38px rgba(15,23,42,.16);
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.hcard-strip { height:5px; background:linear-gradient(90deg,#FF9933 0 33.3%,#FFFFFF 33.3% 66.6%,#138808 66.6%); }
+.hcard-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 18px 12px; }
+.hcard-brand { display:flex; align-items:center; gap:10px; min-width:0; }
+.hcard-mark { width:42px; height:42px; flex:0 0 42px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#4F46E5,#1E3A8A); color:#fff; font-size:17px; font-weight:800; letter-spacing:.5px; }
+.hcard-brand b { display:block; font-size:13px; letter-spacing:.6px; white-space:nowrap; }
+.hcard-brand span { display:block; font-size:9px; color:var(--hc-muted); letter-spacing:1.4px; margin-top:2px; }
+.hcard-badge { flex:0 0 auto; font-size:9px; font-weight:800; letter-spacing:1px; padding:6px 9px; border-radius:20px;
+  color:#3730A3; background:#EEF2FF; border:1px solid #C7D2FE; }
+.hcard-badge.provisional { color:#92400E; background:#FFFBEB; border-color:#FDE68A; }
+.hcard-badge.exited { color:#991B1B; background:#FEF2F2; border-color:#FECACA; }
+.hcard-body { display:flex; gap:16px; padding:4px 18px 16px; align-items:stretch; }
+.hcard-photo { width:96px; height:114px; flex:0 0 96px; border-radius:12px; overflow:hidden; position:relative;
+  border:2px solid #E2E8F0; background:#EEF2FF; display:flex; align-items:center; justify-content:center; }
+.hcard-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.hcard-photo .hcard-initial { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+  font-size:34px; font-weight:800; color:#4338CA; background:linear-gradient(135deg,#EEF2FF,#E0E7FF); }
+.hcard-info { flex:1; min-width:0; }
+.hcard-name { font-size:19px; font-weight:800; line-height:1.2; word-break:break-word; }
+.hcard-role { font-size:11px; color:var(--hc-indigo); font-weight:700; margin:4px 0 12px; }
+.hcard-fields { display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; }
+.hcard-field { min-width:0; }
+.hcard-field span { display:block; font-size:8px; text-transform:uppercase; letter-spacing:.8px; color:var(--hc-muted); font-weight:800; }
+.hcard-field b { display:block; font-size:11px; margin-top:2px; word-break:break-word; }
+.hcard-foot { display:flex; align-items:center; gap:14px; padding:12px 18px 14px; border-top:1px dashed #CBD5E1; background:#F1F5F9; }
+.hcard-qr { width:66px; height:66px; flex:0 0 66px; padding:4px; background:#fff; border:1px solid #E2E8F0; border-radius:8px; }
+.hcard-qr img { width:100%; height:100%; display:block; }
+.hcard-valid { flex:1; min-width:0; font-size:10px; color:var(--hc-muted); line-height:1.7; }
+.hcard-valid b { color:var(--hc-ink); font-size:11px; }
+.hcard-sign { flex:0 0 auto; text-align:center; font-size:8px; color:var(--hc-muted); }
+.hcard-sign i { display:block; height:24px; border-bottom:1px solid #94A3B8; margin-bottom:4px; }
+.hcard-edit { padding:13px 18px 16px; border-top:1px solid #E2E8F0; background:#fff; display:grid;
+  grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.hcard-edit label { display:block; font-size:9px; font-weight:800; color:var(--hc-muted); text-transform:uppercase; letter-spacing:.6px; margin-bottom:5px; }
+.hcard-edit input { width:100%; border:1px solid #CBD5E1; border-radius:8px; padding:8px; font-size:11px; color:#0F172A; background:#F8FAFC; font-family:inherit; }
+.hcard-edit .hcard-actions { grid-column:1 / -1; display:flex; gap:8px; }
+.hcard-btn { border:0; border-radius:9px; padding:9px 12px; font-size:11px; font-weight:800; cursor:pointer; font-family:inherit; }
+.hcard-btn.primary { background:#4F46E5; color:#fff; }
+.hcard-btn.light { background:#E2E8F0; color:#0F172A; }
+.hcard-btn.saved { background:#10B981; color:#fff; }
+.hcard.compact { box-shadow:0 6px 18px rgba(15,23,42,.10); }
+.hcard.compact .hcard-body { padding-bottom:12px; }
+.hcard.compact .hcard-photo { width:80px; height:96px; flex-basis:80px; }
+.hcard.compact .hcard-name { font-size:16px; }
+.hcard.compact .hcard-fields { grid-template-columns:1fr; gap:5px; }
+
+/* Standalone page shell — prefixed so it never touches the main app */
+.card-page { min-height:100vh; padding:28px 18px 50px; background:radial-gradient(900px 520px at 12% -5%,rgba(79,70,229,.16),transparent 58%),#F1F5F9; color:#0F172A; font-family:'Plus Jakarta Sans',Arial,sans-serif; }
+.card-page[data-theme="dark"] { background:radial-gradient(900px 520px at 12% -5%,rgba(79,70,229,.20),transparent 58%),#0B1220; color:#E2E8F0; }
+.card-page .tricolor { height:4px; border-radius:4px; background:linear-gradient(90deg,#FF9933 0 33.3%,#FFFFFF 33.3% 66.6%,#138808 66.6%); max-width:1180px; margin:0 auto 20px; }
+.card-page-shell { max-width:1180px; margin:0 auto; }
+.card-page-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+.card-page-head h1 { font-size:22px; font-weight:800; }
+.card-page-head p { font-size:12px; color:#64748B; margin-top:4px; }
+.card-page[data-theme="dark"] .card-page-head p { color:#94A3B8; }
+.card-page-actions { display:flex; gap:9px; flex-wrap:wrap; }
+.card-page-btn { display:inline-flex; align-items:center; gap:8px; border:1px solid #CBD5E1; background:#fff; color:#0F172A;
+  padding:10px 14px; border-radius:10px; font-size:12px; font-weight:800; text-decoration:none; cursor:pointer; font-family:inherit; }
+.card-page-btn.primary { background:#4F46E5; border-color:#4F46E5; color:#fff; }
+.card-page-btn.success { background:#10B981; border-color:#10B981; color:#fff; }
+.card-page-btn:disabled { opacity:.55; cursor:not-allowed; }
+.card-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; padding:14px;
+  background:#fff; border:1px solid #E2E8F0; border-radius:14px; }
+.card-page[data-theme="dark"] .card-toolbar { background:#111C33; border-color:#24324D; }
+.card-toolbar input,.card-toolbar select { border:1px solid #CBD5E1; border-radius:9px; padding:9px 11px; font-size:12px; font-family:inherit;
+  background:#fff; color:#0F172A; min-width:190px; }
+.card-toolbar .grow { flex:1; }
+.card-toolbar .hint { font-size:11px; color:#64748B; }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:22px; align-items:start; }
+.card-gate,.card-empty { max-width:520px; margin:60px auto; text-align:center; padding:30px; border:1px solid #E2E8F0;
+  border-radius:16px; background:#fff; }
+.card-gate h2,.card-empty h2 { font-size:18px; margin-bottom:10px; }
+.card-gate p,.card-empty p { font-size:13px; color:#64748B; margin-bottom:18px; line-height:1.6; }
+.card-page[data-theme="dark"] .card-gate,.card-page[data-theme="dark"] .card-empty { background:#111C33; border-color:#24324D; }
+.card-toast { position:fixed; right:22px; bottom:22px; z-index:99; background:#0F172A; color:#fff; padding:12px 16px;
+  border-radius:10px; font-size:12px; font-weight:700; box-shadow:0 12px 30px rgba(15,23,42,.25); transform:translateY(20px);
+  opacity:0; pointer-events:none; transition:.22s; }
+.card-toast.show { transform:translateY(0); opacity:1; }
+.card-toast.err { background:#B91C1C; }
+
+@media (max-width:520px) {
+  .hcard-body { flex-direction:column; }
+  .hcard-photo { width:90px; height:108px; flex-basis:auto; }
+  .hcard-fields { grid-template-columns:1fr 1fr; }
+  .hcard-edit { grid-template-columns:1fr; }
+  .card-grid { grid-template-columns:1fr; }
+}
+
+@media print {
+  body * { visibility:hidden !important; }
+  .print-target,.print-target * { visibility:visible !important; }
+  .print-target { position:absolute; left:0; top:0; width:100%; max-width:100%; margin:0; box-shadow:none; }
+  .no-print { display:none !important; }
+  .card-page,.card-page-shell { padding:0; background:#fff !important; }
+  .hcard { border:1px solid #94A3B8; box-shadow:none; break-inside:avoid; }
+}
+
+</style>
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./logo.png">
+</head>
+<body>
+<div class="card-page">
+  <div class="tricolor"></div>
+  <div class="card-page-shell">
+    <div class="card-page-head no-print">
+      <div>
+        <h1><i class="fa-solid fa-id-card" style="color:#4F46E5"></i> Employee ID Card</h1>
+        <p>Live AAQ HRMS data se card — print ya PDF me save karein.</p>
+      </div>
+      <div class="card-page-actions">
+        <a class="card-page-btn" href="login.html"><i class="fa-solid fa-arrow-left"></i> HRMS</a>
+      </div>
+    </div>
+    <div id="cardHost">
+      <div class="card-gate"><i class="fa-solid fa-circle-notch fa-spin fa-2x" style="color:#4F46E5"></i>
+        <p style="margin-top:14px">Card load ho raha hai...</p></div>
+    </div>
+  </div>
+  <div id="cardToast" class="card-toast"></div>
+</div>
+
+<script type="module">
+import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {
+  getFirestore, collection, getDocs, getDoc, doc, setDoc, addDoc,
+  updateDoc, onSnapshot, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+/* AAQ HRMS — Single source of truth: Firebase + module definitions */
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC8oQaQ051U1lXafwdjjOo38t56WwsdBO4",
+  authDomain: "aaq-event-erp.firebaseapp.com",
+  projectId: "aaq-event-erp",
+  storageBucket: "aaq-event-erp.firebasestorage.app",
+  messagingSenderId: "985636664002",
+  appId: "1:985636664002:web:4b941d3562609d2058815b"
+};
+
+const LEGACY_ADMINS = ['admin@aaq.com', 'aaqsolutioninfoteam@gmail.com', 'hr.admin@aaq.com'];
+
+/* Admin-only special pages (alag render, generic CRUD nahi) */
+const SPECIAL_PAGES = {
+  myprofile:     { title:'My Profile', icon:'fa-user', group:'Workspace' },
+  myoffer:       { title:'My Offer Letter', icon:'fa-file-signature', group:'Workspace' },
+  approvals:     { title:'Approval Inbox', icon:'fa-inbox', group:'Workspace' },
+  employee360:   { title:'Employee 360', icon:'fa-user-gear', group:'Insights' },
+  notifications: { title:'Broadcast Notices', icon:'fa-bullhorn', group:'Insights' },
+  settings:      { title:'Setup / Control Center', icon:'fa-gears', group:'Insights' },
+  teamview:      { title:'My Team (MSS)', icon:'fa-users-viewfinder', group:'Workspace' },
+  directory:     { title:'Org Directory', icon:'fa-sitemap', group:'Workspace' }
+};
+
+const dept = ['IT', 'HR', 'Finance', 'Operations', 'Sales', 'Marketing', 'Admin'];
+const yesNo = ['Yes', 'No'];
+const simpleStats = [
+  { label:'Records', icon:'fa-file-lines', color:'#4F46E5', fn:r=>r.length },
+  { label:'Cleared / Approved', icon:'fa-circle-check', color:'#10B981',
+    fn:r=>r.filter(x=>['Active','Approved','Paid','Completed','Verified','Issued','Deducted','Filed','Closed','Valid'].includes(x.status)).length },
+  { label:'Pending', icon:'fa-hourglass-half', color:'#F59E0B',
+    fn:r=>r.filter(x=>['Pending','Draft','Issued','Scheduled','New','Submitted'].includes(x.status)).length }
+];
+
+/* Generic CRUD modules. Each field: {key,label,type,options,required,default,wide} */
+const MODULES = {
+  employees: {
+    title: 'Employees', icon: 'fa-users', group: 'Core HR', collection: 'staffs',
+    desc: 'Employee master — onboarding, profiles and lifecycle status.',
+    fields: [
+      { key:'staffName', label:'Full Name', type:'text', required:true, wide:true },
+      { key:'empCode', label:'EMP Code (ESS login ke liye)', type:'text', placeholder:'EMP-0001 — khali chhodein to auto ban jayega' },
+      { key:'role', label:'Role (ESS / Manager / HR)', type:'select', options:['EMPLOYEE','MANAGER','HR_ADMIN','PAYROLL_ADMIN','FINANCE'], default:'EMPLOYEE' },
+      { key:'email', label:'Email', type:'email' },
+      { key:'phone', label:'Phone', type:'text' },
+      { key:'essPassword', label:'ESS Login Password', type:'text', placeholder:'Default: Emp@123', default:'Emp@123' },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'position', label:'Position', type:'text' },
+      { key:'monthlyBasic', label:'Monthly Basic Salary (₹)', type:'number', money:true, default:0 },
+      { key:'joiningDate', label:'Joining Date', type:'date', default:'today' },
+      { key:'branch', label:'Branch / Location', type:'text', section:'2 · Organization & Reporting' },
+      { key:'designation', label:'Designation', type:'text' },
+      { key:'grade', label:'Grade', type:'text' },
+      { key:'costCenter', label:'Cost Center', type:'text' },
+      { key:'shift', label:'Shift', type:'text' },
+      { key:'manager', label:'Reporting Manager (Attendance & Leaves dekh/laga sakega)', type:'staff', wide:true },
+      { key:'bankName', label:'Bank Name', type:'text' },
+      { key:'bankAccount', label:'Bank Account (sensitive)', type:'text' },
+      { key:'pan', label:'PAN Number (sensitive)', type:'text' },
+      { key:'aadhaar', label:'Aadhaar Number (sensitive)', type:'text' },
+      { key:'uanNumber', label:'PF UAN Number', type:'text' },
+      { key:'esicNumber', label:'ESIC IP Number', type:'text' },
+      { key:'kycStatus', label:'KYC Status', type:'select', options:['Pending','Submitted','Verified'], default:'Pending' },
+      { key:'workingHours', label:'Working Hours (optionally, offer me yahi jayega)', type:'text', wide:true, placeholder:'09:00 – 18:00', default:'09:00 – 18:00', section:'3 · Offer Timing & Pay' },
+      { key:'weeklyOff', label:'Working Days / Weekly Off', type:'text', placeholder:'Monday – Friday', default:'Monday – Friday' },
+      { key:'allowances', label:'Monthly Allowances (₹)', type:'number', money:true, default:0 },
+      { key:'deductions', label:'Monthly Deductions (₹)', type:'number', money:true, default:0 },
+      { key:'idCardNumber', label:'ID Card Number', type:'text', section:'4 · ID Card & Status' },
+      { key:'issueDate', label:'Card Issue Date', type:'date' },
+      { key:'returnDate', label:'Card Return Date', type:'date' },
+      { key:'source', label:'Source', type:'readonly' },
+      { key:'status', label:'Status', type:'select', options:['Active','On Notice','Exited','Inactive'], default:'Active' }
+    ],
+    columns: ['empCode','staffName','role','department','manager','monthlyBasic','status'],
+    afterSave: 'employeeEntry',
+    viewActions: [
+      { key:'offerletter', label:'fa-file-circle-check', title:'Is employee ka offer letter dekhein' },
+      { key:'employee360', label:'fa-user-gear', title:'Employee 360 — poora profile' },
+      { key:'idcard', label:'fa-id-card', title:'ID Card print karein' }
+    ],
+    stats: [
+      { label:'Total Employees', icon:'fa-users', color:'#4F46E5', fn:r=>r.length },
+      { label:'Active', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Active').length },
+      { label:'On Notice', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='On Notice').length },
+      { label:'Exited', icon:'fa-arrow-right-from-bracket', color:'#EF4444', fn:r=>r.filter(x=>x.status==='Exited').length }
+    ]
+  },
+  attendance: {
+    title: 'Attendance', icon: 'fa-clock', group: 'Core HR', collection: 'attendance',
+    desc: 'Daily punches, late marks and approval queue.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'date', label:'Date', type:'date', default:'today', required:true },
+      { key:'inTime', label:'In Time', type:'time' },
+      { key:'outTime', label:'Out Time', type:'time' },
+      { key:'shift', label:'Shift', type:'text', section:'2 · Shift & Geo Punch' },
+      { key:'latitude', label:'Latitude', type:'number' },
+      { key:'longitude', label:'Longitude', type:'number' },
+      { key:'geoStatus', label:'Geo Status', type:'select', options:['Not Checked','Inside','Outside'], default:'Not Checked' },
+      { key:'status', label:'Punch Status', type:'select', options:['Present','Late Mark','Half Day','Absent'], default:'Present', section:'3 · Result' },
+      { key:'approval', label:'Approval', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' },
+      { key:'remark', label:'Remark', type:'text', wide:true }
+    ],
+    columns: ['staffName','date','inTime','outTime','shift','geoStatus','status','approval'],
+    rowActions: [
+      { key:'approval', value:'Approved', label:'fa-check', title:'Approve', cls:'' },
+      { key:'approval', value:'Rejected', label:'fa-xmark', title:'Reject', cls:'del' }
+    ],
+    stats: [
+      { label:'Total Logs', icon:'fa-clock', color:'#4F46E5', fn:r=>r.length },
+      { label:'Present Today', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.date===TODAY()&&['Present','Late Mark'].includes(x.status)).length },
+      { label:'Pending Approval', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>x.approval==='Pending').length },
+      { label:'Absent / Late', icon:'fa-triangle-exclamation', color:'#EF4444', fn:r=>r.filter(x=>x.status==='Absent'||x.status==='Late Mark').length }
+    ]
+  },
+  leave: {
+    title: 'Leave', icon: 'fa-calendar-day', group: 'Core HR', collection: 'leave_requests',
+    desc: 'Leave applications and approval workflow.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'leaveType', label:'Leave Type', type:'select', options:['Casual','Sick','Earned','Unpaid','Other'] },
+      { key:'duration', label:'Duration', type:'select', options:['Full Day','Half Day'], default:'Full Day' },
+      { key:'fromDate', label:'From', type:'date', default:'today' },
+      { key:'toDate', label:'To', type:'date', default:'today' },
+      { key:'reason', label:'Reason', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' }
+    ],
+    columns: ['staffName','leaveType','fromDate','toDate','status'],
+    rowActions: [
+      { key:'status', value:'Approved', label:'fa-check', title:'Approve', cls:'' },
+      { key:'status', value:'Rejected', label:'fa-xmark', title:'Reject', cls:'del' }
+    ],
+    hooks:{ 'status:Approved':'applyLeaveCycle' },
+    stats: [
+      { label:'Total Requests', icon:'fa-calendar', color:'#4F46E5', fn:r=>r.length },
+      { label:'Approved', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Approved').length },
+      { label:'Pending', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Pending').length },
+      { label:'Rejected', icon:'fa-xmark', color:'#EF4444', fn:r=>r.filter(x=>x.status==='Rejected').length }
+    ]
+  },
+  payroll: {
+    title: 'Payroll', icon: 'fa-money-bill-wave', group: 'Core HR', collection: 'payroll',
+    desc: 'Per-employee monthly salary — attendance se auto-calculated, adjustment se fine-tune.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true, section:'1 · Employee & Month' },
+      { key:'month', label:'Salary Month', type:'month', default:'month', required:true },
+      { key:'basicSalary', label:'Monthly Basic (Rs)', type:'number', money:true, default:0, section:'2 · Salary Base' },
+      { key:'workingDays', label:'Month Days', type:'readonly', default:0 },
+      { key:'presentDays', label:'Present', type:'readonly', default:0, section:'3 · Attendance (Auto)' },
+      { key:'lateDays', label:'Late Mark', type:'readonly', default:0 },
+      { key:'halfDays', label:'Half Day', type:'readonly', default:0 },
+      { key:'absentDays', label:'Absent', type:'readonly', default:0 },
+      { key:'paidDays', label:'Paid Days (Auto)', type:'readonly', default:0 },
+      { key:'earnedBasic', label:'Earned Basic (Auto)', type:'readonly', money:true, default:0 },
+      { key:'overtimeMinutes', label:'Approved Time Add (min)', type:'readonly', default:0, section:'4 · Additions & Deductions' },
+      { key:'overtimePay', label:'Overtime Pay (Auto)', type:'readonly', money:true, default:0 },
+      { key:'allowances', label:'Allowances (Rs)', type:'number', money:true, default:0 },
+      { key:'deductions', label:'Deductions (Rs)', type:'number', money:true, default:0 },
+      { key:'loanDeduction', label:'Loan Deduction (Auto)', type:'readonly', money:true, default:0 },
+      { key:'adjustment', label:'Monthly Adjustment (+ / −)', type:'number', money:true, default:0 },
+      { key:'netSalary', label:'Net Salary (Auto)', type:'readonly', money:true, section:'5 · Final' },
+      { key:'status', label:'Status', type:'select', options:['Draft','Approved','Paid'], default:'Draft' }
+    ],
+    columns: ['staffName','month','presentDays','paidDays','earnedBasic','allowances','overtimePay','loanDeduction','adjustment','netSalary','status'],
+    computedFields: [
+      { field:'paidDays', deps:['presentDays','lateDays','halfDays'],
+        fn:v=>(Number(v.presentDays)||0)+(Number(v.lateDays)||0)+(Number(v.halfDays)||0)*0.5 },
+      { field:'earnedBasic', deps:['basicSalary','workingDays','paidDays'],
+        fn:v=>Math.round(((Number(v.basicSalary)||0)/(Number(v.workingDays)||1))*(Number(v.paidDays)||0)) },
+      { field:'overtimePay', deps:['basicSalary','workingDays','overtimeMinutes'],
+        fn:v=>Math.round(((Number(v.basicSalary)||0)/(Number(v.workingDays)||1)/8)*((Number(v.overtimeMinutes)||0)/60)) },
+      { field:'netSalary', deps:['earnedBasic','overtimePay','allowances','deductions','loanDeduction','adjustment'],
+        fn:v=>(Number(v.earnedBasic)||0)+(Number(v.overtimePay)||0)+(Number(v.allowances)||0)
+             -(Number(v.deductions)||0)-(Number(v.loanDeduction)||0)+(Number(v.adjustment)||0) }
+    ],
+    autoRefresh:'payroll',
+    refreshLabel:'Attendance se recalculate',
+    preview:true,
+    hooks:{ 'status:Approved':'snapshotPayslip', 'status:Paid':'snapshotPayslip' },
+    rowActions: [
+      { key:'status', value:'Approved', label:'fa-check', title:'Approve', cls:'' },
+      { key:'status', value:'Paid', label:'fa-hand-holding-dollar', title:'Mark Paid', cls:'' }
+    ],
+    viewActions: [{ key:'payslip', label:'fa-receipt', title:'Payslip print karein' }],
+    stats: [
+      { label:'Records', icon:'fa-file-invoice', color:'#4F46E5', fn:r=>r.length },
+      { label:'Monthly Payout', icon:'fa-coins', color:'#14B8A6', fn:r=>'₹'+r.reduce((s,x)=>s+(Number(x.netSalary)||0),0).toLocaleString('en-IN') },
+      { label:'Paid', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Paid').length },
+      { label:'Pending', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>x.status!=='Paid').length }
+    ]
+  },
+  recruitment: {
+    title: 'Recruitment', icon: 'fa-user-tie', group: 'Growth', collection: 'recruitment',
+    desc: 'Applicant pipeline from screening to offer.',
+    fields: [
+      { key:'name', label:'Candidate Name', type:'text', required:true, wide:true },
+      { key:'position', label:'Applied Position', type:'text' },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'email', label:'Email', type:'email' },
+      { key:'phone', label:'Phone', type:'text' },
+      { key:'interviewDate', label:'Interview Date', type:'date' },
+      { key:'status', label:'Stage', type:'select', options:['New','Screened','Interview','Shortlisted','Offered','Rejected'], default:'New' }
+    ],
+    columns: ['name','position','department','email','interviewDate','status'],
+    stats: [
+      { label:'Applicants', icon:'fa-users', color:'#4F46E5', fn:r=>r.length },
+      { label:'In Interview', icon:'fa-comments', color:'#14B8A6', fn:r=>r.filter(x=>x.status==='Interview').length },
+      { label:'Shortlisted', icon:'fa-star', color:'#10B981', fn:r=>r.filter(x=>x.status==='Shortlisted').length },
+      { label:'Offered', icon:'fa-handshake', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Offered').length }
+    ]
+  },
+  performance: {
+    title: 'Performance', icon: 'fa-chart-line', group: 'Growth', collection: 'performance',
+    desc: 'Review cycles, ratings and feedback.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'period', label:'Review Period', type:'text', placeholder:'e.g. Q4 2026' },
+      { key:'reviewer', label:'Reviewer', type:'text' },
+      { key:'rating', label:'Rating', type:'select', options:['1','2','3','4','5'] },
+      { key:'goals', label:'Goals', type:'textarea', wide:true },
+      { key:'feedback', label:'Feedback', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Draft','Submitted','Reviewed'], default:'Draft' }
+    ],
+    columns: ['staffName','period','reviewer','rating','status'],
+    stats: [
+      { label:'Reviews', icon:'fa-clipboard', color:'#4F46E5', fn:r=>r.length },
+      { label:'Reviewed', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Reviewed').length },
+      { label:'Submitted', icon:'fa-paper-plane', color:'#14B8A6', fn:r=>r.filter(x=>x.status==='Submitted').length },
+      { label:'Drafts', icon:'fa-pen', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Draft').length }
+    ]
+  },
+  documents: {
+    title: 'Documents', icon: 'fa-folder-open', group: 'Growth', collection: 'employee_documents',
+    desc: 'Employee KYC aur onboarding documents — upload, verify aur expiry tracking.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'docType', label:'Document Type', type:'select', options:['PAN Card','Aadhaar Card','Bank Proof','Photo','Passport','Education / Degree','Relieving / Experience','Offer Letter','Medical','Other'] },
+      { key:'docNumber', label:'Document Number / Ref', type:'text' },
+      { key:'fileName', label:'File Name / Link', type:'text' },
+      { key:'issueDate', label:'Issue Date', type:'date' },
+      { key:'expiryDate', label:'Expiry Date', type:'date' },
+      { key:'status', label:'Status', type:'select', options:['Pending Verification','Verified','Rejected','Expiring','Expired'], default:'Pending Verification' }
+    ],
+    columns: ['staffName','docType','docNumber','fileName','issueDate','status'],
+    rowActions: [
+      { key:'status', value:'Verified', label:'fa-check', title:'Verify Document', cls:'' },
+      { key:'status', value:'Rejected', label:'fa-xmark', title:'Reject Document', cls:'del' }
+    ],
+    stats: [
+      { label:'Documents', icon:'fa-folder', color:'#4F46E5', fn:r=>r.length },
+      { label:'Verified', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>['Verified','Valid'].includes(x.status)).length },
+      { label:'Pending / Expiring', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>['Pending Verification','Expiring'].includes(x.status)).length },
+      { label:'Rejected / Expired', icon:'fa-triangle-exclamation', color:'#EF4444', fn:r=>r.filter(x=>['Rejected','Expired'].includes(x.status)).length }
+    ]
+  },
+  training: {
+    title: 'Training', icon: 'fa-graduation-cap', group: 'Growth', collection: 'training',
+    desc: 'Programs, trainers and completion tracking.',
+    fields: [
+      { key:'title', label:'Program Title', type:'text', required:true, wide:true },
+      { key:'trainer', label:'Trainer', type:'text' },
+      { key:'startDate', label:'Start Date', type:'date', default:'today' },
+      { key:'endDate', label:'End Date', type:'date' },
+      { key:'participants', label:'Participants', type:'number', default:0 },
+      { key:'status', label:'Status', type:'select', options:['Scheduled','Ongoing','Completed','Cancelled'], default:'Scheduled' }
+    ],
+    columns: ['title','trainer','startDate','endDate','participants','status'],
+    stats: [
+      { label:'Programs', icon:'fa-graduation-cap', color:'#4F46E5', fn:r=>r.length },
+      { label:'Ongoing', icon:'fa-spinner', color:'#14B8A6', fn:r=>r.filter(x=>x.status==='Ongoing').length },
+      { label:'Completed', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Completed').length },
+      { label:'Scheduled', icon:'fa-calendar', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Scheduled').length }
+    ]
+  },
+  assets: {
+    title: 'Assets', icon: 'fa-boxes-stacked', group: 'Growth', collection: 'assets',
+    desc: 'Company assets and assignment history.',
+    fields: [
+      { key:'assetName', label:'Asset Name', type:'text', required:true },
+      { key:'category', label:'Category', type:'select', options:['Laptop','Phone','Furniture','Software','Other'] },
+      { key:'serial', label:'Serial / Tag', type:'text' },
+      { key:'assignedTo', label:'Assigned To', type:'staff' },
+      { key:'value', label:'Value (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Available','Assigned','Maintenance','Retired'], default:'Available' }
+    ],
+    columns: ['assetName','category','serial','assignedTo','value','status'],
+    stats: [
+      { label:'Total Assets', icon:'fa-boxes', color:'#4F46E5', fn:r=>r.length },
+      { label:'Assigned', icon:'fa-hand-holding', color:'#14B8A6', fn:r=>r.filter(x=>x.status==='Assigned').length },
+      { label:'Available', icon:'fa-warehouse', color:'#10B981', fn:r=>r.filter(x=>x.status==='Available').length },
+      { label:'Maintenance', icon:'fa-wrench', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Maintenance').length }
+    ]
+  },
+  policies: {
+    title: 'Policies', icon: 'fa-book', group: 'Growth', collection: 'policies',
+    desc: 'Admin se policy banayein — official format me view, print aur download.',
+    addLabel: 'New Policy',
+    formPreview: true, formDocKind: 'policy', formDownloadKind: 'downloadpolicy',
+    fields: [
+      { key:'title', label:'Policy Title', type:'text', required:true, wide:true },
+      { key:'policyNo', label:'Policy No', type:'text', placeholder:'AAQ/HR/POL/001' },
+      { key:'version', label:'Version', type:'text', default:'1.0' },
+      { key:'category', label:'Category', type:'select', options:['HR','IT','Finance','Operations','Conduct'] },
+      { key:'applicableTo', label:'Applicable To', type:'text', default:'All Employees' },
+      { key:'description', label:'Purpose / Scope', type:'textarea', wide:true },
+      { key:'terms', label:'Policy Terms (ek line me ek point)', type:'textarea', wide:true },
+      { key:'effectiveDate', label:'Effective Date', type:'date', default:'today' },
+      { key:'reviewDate', label:'Review Date', type:'date' },
+      { key:'authority', label:'Issued By / Authority', type:'text', default:'HR Department' },
+      { key:'status', label:'Status', type:'select', options:['Active','Draft','Archived'], default:'Active' }
+    ],
+    columns: ['title','category','version','effectiveDate','status'],
+    viewActions: [
+      { key:'policy', label:'fa-file-lines', title:'Policy official format me dekhein' },
+      { key:'downloadpolicy', label:'fa-download', title:'Policy download karein' }
+    ],
+    stats: [
+      { label:'Policies', icon:'fa-book', color:'#4F46E5', fn:r=>r.length },
+      { label:'Active', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Active').length },
+      { label:'Drafts', icon:'fa-pen', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Draft').length },
+      { label:'Archived', icon:'fa-archive', color:'#64748B', fn:r=>r.filter(x=>x.status==='Archived').length }
+    ]
+  },
+  backdates: {
+    title: 'Regularisation', icon: 'fa-rotate-left', group: 'Core HR', collection: 'backdate_requests',
+    desc: 'Attendance regularisation / backdate requests.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'date', label:'Attendance Date', type:'date', default:'today' },
+      { key:'reason', label:'Reason', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' }
+    ],
+    columns: ['staffName','date','reason','status'],
+    rowActions: [
+      { key:'status', value:'Approved', label:'fa-check', title:'Approve', cls:'' },
+      { key:'status', value:'Rejected', label:'fa-xmark', title:'Reject', cls:'del' }
+    ],
+    stats: [
+      { label:'Requests', icon:'fa-rotate-left', color:'#4F46E5', fn:r=>r.length },
+      { label:'Pending', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Pending').length },
+      { label:'Approved', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Approved').length },
+      { label:'Rejected', icon:'fa-xmark', color:'#EF4444', fn:r=>r.filter(x=>x.status==='Rejected').length }
+    ]
+  },
+  timeadd: {
+    title: 'Time Add', icon: 'fa-stopwatch', group: 'Core HR', collection: 'timeadd',
+    desc: 'Duty time add karein — missing punches aur approved overtime ke minutes salary me automatic add hote hain.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'date', label:'Date', type:'date', default:'today', required:true },
+      { key:'timeType', label:'Type', type:'select', options:['Overtime','Missing Punch','Late Correction'], default:'Overtime' },
+      { key:'minutes', label:'Minutes', type:'number', default:0 },
+      { key:'reason', label:'Reason', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' }
+    ],
+    columns: ['staffName','date','timeType','minutes','status'],
+    rowActions: [
+      { key:'status', value:'Approved', label:'fa-check', title:'Approve', cls:'' },
+      { key:'status', value:'Rejected', label:'fa-xmark', title:'Reject', cls:'del' }
+    ],
+    stats: [
+      { label:'Requests', icon:'fa-stopwatch', color:'#4F46E5', fn:r=>r.length },
+      { label:'Approved', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Approved').length },
+      { label:'Pending', icon:'fa-hourglass-half', color:'#F59E0B', fn:r=>r.filter(x=>x.status==='Pending').length },
+      { label:'Total Minutes', icon:'fa-clock', color:'#14B8A6', fn:r=>r.filter(x=>x.status==='Approved').reduce((s,x)=>s+(Number(x.minutes)||0),0) }
+    ]
+  },
+  leavecycle: {
+    title: 'Leave Cycle', icon: 'fa-calendar-check', group: 'Core HR', collection: 'leavecycle',
+    desc: 'Saalana leave balance — approved leave requests se used days auto update.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'leaveType', label:'Leave Type', type:'select', options:['Casual','Sick','Earned','Unpaid'], default:'Casual' },
+      { key:'cycleYear', label:'Cycle Year', type:'text', default:'year', required:true },
+      { key:'openingBalance', label:'Opening Balance (days)', type:'number', default:12 },
+      { key:'usedDays', label:'Used Days (Auto)', type:'readonly', default:0 },
+      { key:'remainingBalance', label:'Remaining (Auto)', type:'readonly', default:0, section:'Balance' },
+      { key:'cycleStart', label:'Cycle Start', type:'date' },
+      { key:'cycleEnd', label:'Cycle End', type:'date' },
+      { key:'status', label:'Status', type:'select', options:['Active','Closed'], default:'Active' }
+    ],
+    columns: ['staffName','leaveType','cycleYear','openingBalance','usedDays','remainingBalance','status'],
+    computedFields: [
+      { field:'remainingBalance', deps:['openingBalance','usedDays'],
+        fn:v=>(Number(v.openingBalance)||0)-(Number(v.usedDays)||0) }
+    ],
+    autoRefresh:'leavecycle',
+    refreshLabel:'Leave Requests se refresh',
+    preview:true,
+    stats: [
+      { label:'Active Cycles', icon:'fa-calendar-check', color:'#4F46E5', fn:r=>r.filter(x=>x.status==='Active').length },
+      { label:'Total Allocated', icon:'fa-calendar-plus', color:'#14B8A6', fn:r=>r.reduce((s,x)=>s+(Number(x.openingBalance)||0),0) },
+      { label:'Days Used', icon:'fa-calendar-minus', color:'#F59E0B', fn:r=>r.reduce((s,x)=>s+(Number(x.usedDays)||0),0) },
+      { label:'Remaining', icon:'fa-calendar-day', color:'#10B981', fn:r=>r.reduce((s,x)=>s+(Number(x.remainingBalance)||0),0) }
+    ]
+  },
+  loans: {
+    title: 'Loans', icon: 'fa-hand-holding-dollar', group: 'Core HR', collection: 'loans',
+    desc: 'Employee advances aur EMIs — active loan ki EMI payroll me auto deduct.',
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'loanType', label:'Loan Type', type:'select', options:['Advance','Emergency','Salary Loan','Other'], default:'Advance' },
+      { key:'amount', label:'Loan Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'installmentsTotal', label:'Total Installments', type:'number', default:0 },
+      { key:'installmentsPaid', label:'Installments Paid', type:'number', default:0 },
+      { key:'monthlyDeduction', label:'Monthly EMI (Rs)', type:'number', money:true, default:0 },
+      { key:'balance', label:'Balance (Auto)', type:'readonly', money:true, default:0, section:'Summary' },
+      { key:'startDate', label:'Start Date', type:'date', default:'today' },
+      { key:'status', label:'Status', type:'select', options:['Active','Completed','Closed'], default:'Active' }
+    ],
+    columns: ['staffName','loanType','amount','monthlyDeduction','installmentsPaid','balance','status'],
+    computedFields: [
+      { field:'balance', deps:['amount','monthlyDeduction','installmentsPaid'],
+        fn:v=>Math.max(0,(Number(v.amount)||0)-(Number(v.monthlyDeduction)||0)*(Number(v.installmentsPaid)||0)) }
+    ],
+    rowActions: [
+      { key:'status', value:'Completed', label:'fa-check', title:'Mark Completed', cls:'' }
+    ],
+    stats: [
+      { label:'Active Loans', icon:'fa-hand-holding-dollar', color:'#4F46E5', fn:r=>r.filter(x=>x.status==='Active').length },
+      { label:'Total Disbursed', icon:'fa-coins', color:'#14B8A6', fn:r=>'₹'+r.reduce((s,x)=>s+(Number(x.amount)||0),0).toLocaleString('en-IN') },
+      { label:'Monthly EMI', icon:'fa-calendar-day', color:'#F59E0B', fn:r=>'₹'+r.filter(x=>x.status==='Active').reduce((s,x)=>s+(Number(x.monthlyDeduction)||0),0).toLocaleString('en-IN') },
+      { label:'Outstanding', icon:'fa-wallet', color:'#EF4444', fn:r=>'₹'+r.reduce((s,x)=>s+(Number(x.balance)||0),0).toLocaleString('en-IN') }
+    ]
+  },
+  idcards: {
+    title: 'ID Cards', icon: 'fa-id-card', group: 'Core HR', collection: 'staffs',
+    desc: 'Har employee ka printable ID card — photo, position, department aur contact.',
+    readOnly: true,
+    fields: [
+      { key:'staffName', label:'Employee', type:'staff' },
+      { key:'position', label:'Position', type:'text' },
+      { key:'department', label:'Department', type:'text' },
+      { key:'email', label:'Email', type:'email' },
+      { key:'phone', label:'Phone', type:'text' },
+      { key:'joiningDate', label:'Joining Date', type:'date' },
+      { key:'idCardNumber', label:'Card Number', type:'text' },
+      { key:'issueDate', label:'Issued', type:'text' },
+      { key:'returnDate', label:'Valid Till', type:'text' }
+    ],
+    columns: ['staffName','position','department','email','phone','joiningDate','idCardNumber'],
+    viewActions: [{ key:'idcard', label:'fa-id-card', title:'ID Card print karein' }],
+    stats: [
+      { label:'Employees', icon:'fa-users', color:'#4F46E5', fn:r=>r.length },
+      { label:'With Email', icon:'fa-envelope', color:'#14B8A6', fn:r=>r.filter(x=>x.email).length },
+      { label:'With Phone', icon:'fa-phone', color:'#10B981', fn:r=>r.filter(x=>x.phone).length },
+      { label:'New This Month', icon:'fa-user-plus', color:'#F59E0B', fn:r=>r.filter(x=>String(x.joiningDate||'').startsWith(THIS_MONTH())).length }
+    ]
+  },
+  offers: {
+    title: 'Offer Letters', icon: 'fa-file-circle-check', group: 'Growth', collection: 'offers',
+    desc: 'Admin se offer letter banayein → Preview / Download → Candidate accept → Joined.',
+    addLabel: 'New Offer Letter',
+    formPreview: true, formDocKind: 'offerletter', formDownloadKind: 'downloadoffer',
+    picker: { source:'staffs', label:'Employee name se offer kholein...' },
+    fields: [
+      { key:'candidateName', label:'Candidate Name', type:'text', required:true, wide:true, section:'1 · Candidate & Contact' },
+      { key:'empCode', label:'EMP Code (ESS login)', type:'text', placeholder:'EMP-0001 — khali chhodein to auto' },
+      { key:'email', label:'Email (Staff Login)', type:'email' },
+      { key:'phone', label:'Phone', type:'text' },
+      { key:'position', label:'Position / Designation', type:'text', section:'2 · Offer Details' },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'offeredSalary', label:'Offered Monthly Salary (Rs)', type:'number', money:true, default:0 },
+      { key:'issueDate', label:'Issue Date', type:'date', default:'today' },
+      { key:'joiningDate', label:'Joining Date', type:'date', default:'today', required:true },
+      { key:'status', label:'Status', type:'select', options:['Draft','Sent','Accepted','Declined','Joined'], default:'Draft', section:'3 · Workflow' },
+      { key:'employeeStatus', label:'Employee Status', type:'readonly' },
+      { key:'workingHours', label:'Working Hours (khali chhodein to Settings se)', type:'text', wide:true, placeholder:'09:00 – 18:00', section:'4 · Timing, Leave & Pay' },
+      { key:'weeklyOff', label:'Working Days / Weekly Off', type:'text', placeholder:'Monday – Friday' },
+      { key:'allowances', label:'Monthly Allowances (Rs)', type:'number', money:true, default:0 },
+      { key:'deductions', label:'Monthly Deductions (Rs)', type:'number', money:true, default:0 },
+      { key:'terms', label:'Terms & Conditions (ek line me ek point)', type:'textarea', wide:true, section:'5 · Letter Content' },
+      { key:'policyRefs', label:'Company Policies / Rules — offer letter me show karein', type:'policychecks', wide:true },
+      { key:'notes', label:'Internal Notes (sirf HR ke liye, letter me nahi)', type:'textarea', wide:true }
+    ],
+    columns: ['candidateName','position','offeredSalary','joiningDate','status','employeeStatus'],
+    rowActions: [
+      { key:'status', value:'Accepted', label:'fa-check', title:'Accept', cls:'' },
+      { key:'status', value:'Joined', label:'fa-user-check', title:'Mark Joined → Employee + Salary', cls:'' }
+    ],
+    viewActions: [
+      { key:'offerletter', label:'fa-file-lines', title:'Offer Letter dekhein / print' },
+      { key:'downloadoffer', label:'fa-download', title:'Offer Letter download karein' }
+    ],
+    hooks: { 'status:Accepted': 'offerAccepted', 'status:Joined': 'offerJoined' },
+    stats: [
+      { label:'Total Offers', icon:'fa-file-circle-check', color:'#4F46E5', fn:r=>r.length },
+      { label:'Accepted', icon:'fa-circle-check', color:'#10B981', fn:r=>r.filter(x=>x.status==='Accepted').length },
+      { label:'Sent', icon:'fa-paper-plane', color:'#14B8A6', fn:r=>r.filter(x=>x.status==='Sent').length },
+      { label:'Offered Package', icon:'fa-coins', color:'#F59E0B', fn:r=>'₹'+r.reduce((s,x)=>s+(Number(x.offeredSalary)||0),0).toLocaleString('en-IN') }
+    ]
+  },
+
+  /* ================= HR OPERATIONS (desktop HRMS se) ================= */
+  attendancesheet: {
+    title:'Attendance Sheet', icon:'fa-calendar-days', group:'HR Operations', collection:'attendance_sheets',
+    desc:'Monthly attendance sheet — present, late, half day aur absent ka hisaab.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'month', label:'Month', type:'month', default:'month', required:true },
+      { key:'workingDays', label:'Working Days', type:'number', default:0 },
+      { key:'presentDays', label:'Present', type:'number', default:0 },
+      { key:'lateDays', label:'Late Mark', type:'number', default:0 },
+      { key:'halfDays', label:'Half Day', type:'number', default:0 },
+      { key:'absentDays', label:'Absent', type:'number', default:0 },
+      { key:'status', label:'Status', type:'select', options:['Draft','Submitted','Approved'], default:'Draft' }
+    ],
+    columns:['staffName','month','workingDays','presentDays','lateDays','halfDays','absentDays','status'],
+    autoRefresh:'attendancesheet', refreshLabel:'Attendance Logs se refresh',
+    stats:simpleStats
+  },
+  verification: {
+    title:'Record Verification', icon:'fa-shield-check', group:'HR Operations', collection:'verification_records',
+    desc:'Important aur common record verification status.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'verificationType', label:'Verification Type', type:'select', options:['Important','Common','Documents','Final'] },
+      { key:'verifiedBy', label:'Verified By', type:'text' },
+      { key:'remark', label:'Remark', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Pending','Verified','Rejected'], default:'Pending' }
+    ],
+    columns:['staffName','verificationType','verifiedBy','status'], stats:simpleStats,
+    rowActions:[{ key:'status', value:'Verified', label:'fa-check', title:'Verify' }],
+    hooks:{ 'status:Verified':'verifyEmployee' }
+  },
+  employmentlog: {
+    title:'Employment Log', icon:'fa-clock-rotate-left', group:'HR Operations', collection:'employment_log',
+    desc:'Employment me hone wale changes ka complete log.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'changeType', label:'Change Type', type:'select', options:['Joining','Transfer','Designation','Salary','Branch','Status'] },
+      { key:'effectiveDate', label:'Effective Date', type:'date', default:'today' },
+      { key:'remark', label:'Remark', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Draft','Approved'], default:'Draft' }
+    ], columns:['staffName','changeType','effectiveDate','status'], stats:simpleStats
+  },
+  showcause: {
+    title:'Show Cause', icon:'fa-triangle-exclamation', group:'HR Operations', collection:'show_cause',
+    desc:'Show cause notices aur unka response.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'issueDate', label:'Issue Date', type:'date', default:'today' },
+      { key:'subject', label:'Subject', type:'text', wide:true },
+      { key:'response', label:'Response', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Issued','Replied','Closed'], default:'Issued' }
+    ], columns:['staffName','issueDate','subject','status'], stats:simpleStats
+  },
+  transfers: {
+    title:'Transfer Form', icon:'fa-arrows-left-right', group:'HR Operations', collection:'transfers',
+    desc:'Branch / department transfer requests.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'fromBranch', label:'From Branch', type:'text' },
+      { key:'toBranch', label:'To Branch', type:'text' },
+      { key:'effectiveDate', label:'Effective Date', type:'date', default:'today' },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' }
+    ], columns:['staffName','fromBranch','toBranch','effectiveDate','status'], stats:simpleStats,
+    rowActions:[{ key:'status', value:'Approved', label:'fa-check', title:'Approve Transfer' }],
+    hooks:{ 'status:Approved':'applyTransfer' }
+  },
+  pcc: {
+    title:'PCC / Character Certificate', icon:'fa-file-shield', group:'HR Operations', collection:'pcc_records',
+    desc:'Police Character Certificate tracking.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'certificateNo', label:'Certificate No', type:'text' },
+      { key:'issueDate', label:'Issue Date', type:'date', default:'today' },
+      { key:'expiryDate', label:'Expiry Date', type:'date' },
+      { key:'status', label:'Status', type:'select', options:['Valid','Expiring','Expired'], default:'Valid' }
+    ], columns:['staffName','certificateNo','issueDate','expiryDate','status'], stats:simpleStats
+  },
+  exitinterviews: {
+    title:'Exit Interview', icon:'fa-door-open', group:'HR Operations', collection:'exit_interviews',
+    desc:'Exiting employees ke interviews aur feedback.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'exitDate', label:'Exit Date', type:'date', default:'today' },
+      { key:'reason', label:'Reason', type:'textarea', wide:true },
+      { key:'feedback', label:'Feedback', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Scheduled','Completed','Closed'], default:'Scheduled' }
+    ], columns:['staffName','exitDate','status'], stats:simpleStats,
+    rowActions:[{ key:'status', value:'Completed', label:'fa-check', title:'Complete Exit' }],
+    hooks:{ 'status:Completed':'markExited' }
+  },
+  feedback: {
+    title:'Feedback', icon:'fa-comment-dots', group:'HR Operations', collection:'feedback',
+    desc:'Employee feedback aur suggestions.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'subject', label:'Subject', type:'text', wide:true },
+      { key:'message', label:'Message', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['New','Reviewed','Closed'], default:'New' }
+    ], columns:['staffName','subject','status'], stats:simpleStats
+  },
+  policyacks: {
+    title:'Policy Acknowledgements', icon:'fa-file-check', group:'HR Operations', collection:'policy_acknowledgements',
+    desc:'Offer accept hone par policy assign — employee EOF/ESS me dekh kar acknowledge karta hai.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'policyTitle', label:'Policy', type:'text', required:true, wide:true },
+      { key:'assignedDate', label:'Assigned On', type:'date', default:'today' },
+      { key:'acknowledgedDate', label:'Acknowledged On', type:'date' },
+      { key:'status', label:'Status', type:'select', options:['Pending','Acknowledged'], default:'Pending' }
+    ], columns:['staffName','policyTitle','assignedDate','acknowledgedDate','status'], stats:simpleStats,
+    rowActions:[{ key:'status', value:'Acknowledged', label:'fa-check', title:'Acknowledge' }],
+    hooks:{ 'status:Acknowledged':'ackPolicy' }
+  },
+  profile_requests: {
+    title:'Profile Change Requests', icon:'fa-user-pen', group:'HR Operations', collection:'profile_requests',
+    desc:'ESS se employee apna phone/email/address/bank badalne ka request bhejta hai — HR approve karte hi Employee master update.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'phone', label:'New Phone', type:'text' },
+      { key:'email', label:'New Email', type:'email' },
+      { key:'address', label:'New Address', type:'textarea', wide:true },
+      { key:'bankAccount', label:'New Bank Account', type:'text' },
+      { key:'reason', label:'Reason', type:'textarea', wide:true },
+      { key:'requestedOn', label:'Requested On', type:'date', default:'today' },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' }
+    ],
+    columns:['staffName','phone','email','bankAccount','requestedOn','status'],
+    rowActions:[
+      { key:'status', value:'Approved', label:'fa-check', title:'Approve & apply to Employee' },
+      { key:'status', value:'Rejected', label:'fa-xmark', title:'Reject', cls:'del' }
+    ],
+    hooks:{ 'status:Approved':'applyProfileChange' },
+    stats:simpleStats
+  },
+
+  /* ================= FINANCE (desktop HRMS se) ================= */
+  salaryledger: {
+    title:'Salary Ledger', icon:'fa-book-open', group:'Finance', collection:'salary_ledger',
+    desc:'Month-wise salary ledger — gross, deductions aur net pay.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'month', label:'Month', type:'month', default:'month', required:true },
+      { key:'grossSalary', label:'Gross Salary (Rs)', type:'number', money:true, default:0 },
+      { key:'deductions', label:'Deductions (Rs)', type:'number', money:true, default:0 },
+      { key:'netPay', label:'Net Pay (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Draft','Approved','Paid'], default:'Draft' }
+    ], columns:['staffName','month','grossSalary','deductions','netPay','status'],
+    autoRefresh:'salaryledger', refreshLabel:'Payroll se import karein',
+    stats:simpleStats
+  },
+  tds: {
+    title:'TDS', icon:'fa-percent', group:'Finance', collection:'tds_records',
+    desc:'Tax deducted at source — financial year wise.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'financialYear', label:'Financial Year', type:'text', placeholder:'2026-27', default:'2026-27' },
+      { key:'taxableIncome', label:'Taxable Income (Rs)', type:'number', money:true, default:0 },
+      { key:'tdsAmount', label:'TDS Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Pending','Deducted','Filed'], default:'Pending' }
+    ], columns:['staffName','financialYear','taxableIncome','tdsAmount','status'],
+    autoRefresh:'tds', refreshLabel:'Salary se TDS calculate karein',
+    stats:simpleStats
+  },
+  professionaltax: {
+    title:'Professional Tax', icon:'fa-receipt', group:'Finance', collection:'professional_tax',
+    desc:'Monthly professional tax records.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'month', label:'Month', type:'month', default:'month' },
+      { key:'amount', label:'Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Pending','Deducted'], default:'Pending' }
+    ], columns:['staffName','month','amount','status'],
+    autoRefresh:'professionaltax', refreshLabel:'Salary se Professional Tax',
+    stats:simpleStats
+  },
+  monthlybudget: {
+    title:'Monthly Budget', icon:'fa-chart-column', group:'Finance', collection:'monthly_budget',
+    desc:'Department-wise budget aur actual kharcha.',
+    fields:[
+      { key:'month', label:'Month', type:'month', default:'month', required:true },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'budgetAmount', label:'Budget (Rs)', type:'number', money:true, default:0 },
+      { key:'actualAmount', label:'Actual (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Draft','Approved','Closed'], default:'Draft' }
+    ], columns:['month','department','budgetAmount','actualAmount','status'],
+    autoRefresh:'monthlybudget', refreshLabel:'Payroll se actual kharcha',
+    stats:simpleStats
+  },
+  paymentrequests: {
+    title:'Payment Requests', icon:'fa-hand-holding-droplet', group:'Finance', collection:'payment_requests',
+    desc:'Payment transfer requests to finance / maliyat. Paid mark karte hi Payroll + Ledger update.',
+    fields:[
+      { key:'requestNo', label:'Request No', type:'text', required:true },
+      { key:'month', label:'Month', type:'month', default:'month' },
+      { key:'staffName', label:'Employee', type:'staff' },
+      { key:'amount', label:'Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'bankName', label:'Bank', type:'text' },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Paid','Rejected'], default:'Pending' }
+    ], columns:['requestNo','month','staffName','amount','bankName','status'], stats:simpleStats,
+    rowActions:[{ key:'status', value:'Paid', label:'fa-hand-holding-dollar', title:'Paid mark karein' }],
+    hooks:{ 'status:Paid':'payrollPaid' }
+  },
+  paymentsummary: {
+    title:'Disbursement Summary', icon:'fa-list-check', group:'Finance', collection:'payment_summary',
+    desc:'Bank aur department wise salary disbursement summary.',
+    fields:[
+      { key:'month', label:'Month', type:'month', default:'month' },
+      { key:'bankName', label:'Bank', type:'text' },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'employees', label:'Employees', type:'number', default:0 },
+      { key:'amount', label:'Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Draft','Approved','Paid'], default:'Draft' }
+    ], columns:['month','bankName','department','employees','amount','status'],
+    autoRefresh:'paymentsummary', refreshLabel:'Payroll se disbursement summary',
+    stats:simpleStats
+  },
+  charityfund: {
+    title:'Charity Fund (AKKF)', icon:'fa-hand-heart', group:'Finance', collection:'charity_fund',
+    desc:'Employees welfare / charity fund contributions.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'month', label:'Month', type:'month', default:'month' },
+      { key:'amount', label:'Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Pending','Deducted','Paid'], default:'Pending' }
+    ], columns:['staffName','month','amount','status'], stats:simpleStats
+  },
+  medicaltreatment: {
+    title:'Medical Treatment', icon:'fa-heart-pulse', group:'Finance', collection:'medical_treatment',
+    desc:'Medical claims aur treatment expenses.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'claimDate', label:'Claim Date', type:'date', default:'today' },
+      { key:'amount', label:'Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'remark', label:'Remark', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected'], default:'Pending' }
+    ], columns:['staffName','claimDate','amount','status'], stats:simpleStats
+  },
+  tdscertificates: {
+    title:'TDS Certificate', icon:'fa-file-certificate', group:'Finance', collection:'tds_certificates',
+    desc:'TDS certificate issue tracking.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'financialYear', label:'Financial Year', type:'text', default:'2026-27' },
+      { key:'amount', label:'TDS Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Pending','Issued'], default:'Pending' }
+    ], columns:['staffName','financialYear','amount','status'], stats:simpleStats
+  },
+
+  /* ---------- Unified Core · Organization & Master Setup (Plan §2A1) ---------- */
+  departments: {
+    title:'Departments', icon:'fa-building', group:'Organization', collection:'org_departments',
+    desc:'Company branches, departments aur unke heads — ek hi master se.',
+    fields:[
+      { key:'name', label:'Department Name', type:'text', required:true, wide:true },
+      { key:'code', label:'Code', type:'text' },
+      { key:'head', label:'Head / Manager', type:'text' },
+      { key:'location', label:'Location / Branch', type:'text' },
+      { key:'costCenter', label:'Cost Center', type:'text' },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['name','code','head','location','status'], stats:simpleStats
+  },
+  designations: {
+    title:'Designations', icon:'fa-id-badge', group:'Organization', collection:'org_designations',
+    desc:'Job titles, levels aur grade mapping — employee master isi se refer karta hai.',
+    fields:[
+      { key:'title', label:'Designation', type:'text', required:true, wide:true },
+      { key:'level', label:'Level', type:'text' },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'grade', label:'Grade', type:'text' },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['title','level','department','grade','status'], stats:simpleStats
+  },
+  grades: {
+    title:'Grades', icon:'fa-layer-group', group:'Organization', collection:'org_grades',
+    desc:'Salary grades aur bands — increment/promotion ke liye.',
+    fields:[
+      { key:'gradeName', label:'Grade', type:'text', required:true, wide:true },
+      { key:'level', label:'Level', type:'number', default:1 },
+      { key:'minSalary', label:'Min Salary (Rs)', type:'number', money:true, default:0 },
+      { key:'maxSalary', label:'Max Salary (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['gradeName','level','minSalary','maxSalary','status'], stats:simpleStats
+  },
+  costcenters: {
+    title:'Cost Centers', icon:'fa-chart-simple', group:'Organization', collection:'org_costcenters',
+    desc:'Department-wise budget aur cost allocation.',
+    fields:[
+      { key:'code', label:'Code', type:'text', required:true },
+      { key:'name', label:'Name', type:'text', required:true, wide:true },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'budget', label:'Budget (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['code','name','department','budget','status'], stats:simpleStats
+  },
+  shifts: {
+    title:'Shift Templates', icon:'fa-clock-rotate-left', group:'Organization', collection:'org_shifts',
+    desc:'Start/end, grace time, half-day threshold aur weekly off — attendance engine isi se chalega.',
+    fields:[
+      { key:'shiftName', label:'Shift Name', type:'text', required:true, wide:true },
+      { key:'startTime', label:'Start Time', type:'time', default:'09:00' },
+      { key:'endTime', label:'End Time', type:'time', default:'18:00' },
+      { key:'graceMinutes', label:'Grace Minutes', type:'number', default:15 },
+      { key:'halfDayAfterMinutes', label:'Half Day After (min)', type:'number', default:240 },
+      { key:'weeklyOff', label:'Weekly Off', type:'text', default:'Sunday' },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['shiftName','startTime','endTime','graceMinutes','weeklyOff','status'], stats:simpleStats
+  },
+  holidays: {
+    title:'Holiday Calendar', icon:'fa-calendar-day', group:'Organization', collection:'org_holidays',
+    desc:'ESS me upcoming holidays aur attendance exclusion ke liye.',
+    fields:[
+      { key:'name', label:'Holiday', type:'text', required:true, wide:true },
+      { key:'date', label:'Date', type:'date', required:true },
+      { key:'holidayType', label:'Type', type:'select', options:['Public','Company','Optional'], default:'Company' },
+      { key:'recurring', label:'Recurring Yearly', type:'select', options:['Yes','No'], default:'No' },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['name','date','holidayType','recurring','status'], stats:simpleStats
+  },
+  leavetypes: {
+    title:'Leave Types & Accrual', icon:'fa-calendar-range', group:'Organization', collection:'leave_types',
+    desc:'Custom leave types, yearly/monthly accrual, carry-forward aur encashment rules.',
+    fields:[
+      { key:'name', label:'Leave Type', type:'text', required:true, wide:true },
+      { key:'annualQuota', label:'Annual Quota (days)', type:'number', default:12 },
+      { key:'accrual', label:'Accrual', type:'select', options:['Yearly','Monthly'], default:'Yearly' },
+      { key:'carryForward', label:'Carry Forward', type:'select', options:['Yes','No'], default:'No' },
+      { key:'maxCarryDays', label:'Max Carry Days', type:'number', default:0 },
+      { key:'encashment', label:'Encashment Allowed', type:'select', options:['Yes','No'], default:'No' },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['name','annualQuota','accrual','carryForward','maxCarryDays','encashment','status'], stats:simpleStats
+  },
+  approvalflows: {
+    title:'Approval Workflows', icon:'fa-diagram-project', group:'Organization', collection:'approval_flows',
+    desc:'Multi-level approval chain — module, level, role aur approver.',
+    fields:[
+      { key:'module', label:'Module', type:'select', options:['leave_requests','backdate_requests','timeadd','expense_claims','profile_requests'], required:true },
+      { key:'level', label:'Level (1 = first)', type:'number', default:1 },
+      { key:'role', label:'Approver Role', type:'select', options:['MANAGER','HR','ADMIN','FINANCE'], default:'MANAGER' },
+      { key:'approver', label:'Approver Name', type:'text', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['module','level','role','approver','status'], stats:simpleStats
+  },
+
+  /* ---------- Talent · Recruitment → Onboarding → Exit (Plan §2A2/3) ---------- */
+  requisitions: {
+    title:'Job Requisitions', icon:'fa-file-circle-plus', group:'Talent', collection:'requisitions',
+    desc:'Openings, budget aur approval — ATS ka pehla step.',
+    fields:[
+      { key:'title', label:'Job Title', type:'text', required:true, wide:true },
+      { key:'department', label:'Department', type:'select', options:dept },
+      { key:'openings', label:'Openings', type:'number', default:1 },
+      { key:'budget', label:'Budget (Rs)', type:'number', money:true, default:0 },
+      { key:'requestedBy', label:'Requested By', type:'text' },
+      { key:'status', label:'Status', type:'select', options:['Draft','Open','Approved','Closed'], default:'Open' }
+    ], columns:['title','department','openings','budget','status'], stats:simpleStats
+  },
+  interviews: {
+    title:'Interview Feedback', icon:'fa-comments', group:'Talent', collection:'interviews',
+    desc:'Candidate-wise interviews, rating aur recommendation.',
+    fields:[
+      { key:'candidateName', label:'Candidate', type:'text', required:true, wide:true },
+      { key:'jobTitle', label:'Job Title', type:'text' },
+      { key:'interviewer', label:'Interviewer', type:'text' },
+      { key:'interviewDate', label:'Date', type:'date', default:'today' },
+      { key:'rating', label:'Rating (1-5)', type:'number', default:3 },
+      { key:'feedback', label:'Feedback', type:'textarea', wide:true },
+      { key:'recommendation', label:'Recommendation', type:'select', options:['Strong Yes','Yes','No','Strong No'], default:'Yes' },
+      { key:'status', label:'Status', type:'select', options:['Scheduled','Completed','Cancelled'], default:'Scheduled' }
+    ], columns:['candidateName','jobTitle','interviewer','rating','recommendation','status'], stats:simpleStats
+  },
+  onboarding: {
+    title:'Onboarding Checklist', icon:'fa-list-check', group:'Talent', collection:'onboarding_tasks',
+    desc:'Hire ke baad KYC, bank, ID card aur orientation tasks — auto create hote hain.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'task', label:'Task', type:'text', required:true, wide:true },
+      { key:'owner', label:'Owner', type:'text' },
+      { key:'dueDate', label:'Due Date', type:'date', default:'today' },
+      { key:'status', label:'Status', type:'select', options:['Pending','Completed','Overdue'], default:'Pending' }
+    ], columns:['staffName','task','owner','dueDate','status'], stats:simpleStats
+  },
+  offboarding: {
+    title:'Offboarding & FnF', icon:'fa-arrow-right-from-bracket', group:'Talent', collection:'offboarding_tasks',
+    desc:'Exit clearance (IT/Finance/Admin/Manager) aur Full & Final settlement.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'task', label:'Task', type:'text', required:true, wide:true },
+      { key:'owner', label:'Owner', type:'text' },
+      { key:'dueDate', label:'Due Date', type:'date', default:'today' },
+      { key:'amount', label:'Settlement Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'status', label:'Status', type:'select', options:['Pending','Completed'], default:'Pending' }
+    ], columns:['staffName','task','owner','amount','status'], stats:simpleStats
+  },
+
+  /* ---------- Payroll & Compliance (Plan §2A6) ---------- */
+  salarystructures: {
+    title:'Salary Structures (CTC)', icon:'fa-sitemap', group:'Finance', collection:'salary_structures',
+    desc:'Basic, HRA, allowances aur statutory components — employee-wise CTC builder.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'effectiveFrom', label:'Effective From', type:'date', default:'today', required:true },
+      { key:'basic', label:'Basic (Rs)', type:'number', money:true, default:0, section:'2 · Earnings' },
+      { key:'hra', label:'HRA (Rs)', type:'number', money:true, default:0 },
+      { key:'allowances', label:'Allowances (Rs)', type:'number', money:true, default:0 },
+      { key:'gross', label:'Gross (Auto)', type:'readonly', money:true, default:0, section:'3 · Deductions' },
+      { key:'pf', label:'PF (Rs)', type:'number', money:true, default:0 },
+      { key:'esic', label:'ESIC (Rs)', type:'number', money:true, default:0 },
+      { key:'professionalTax', label:'Professional Tax (Rs)', type:'number', money:true, default:0 },
+      { key:'tds', label:'TDS (Rs)', type:'number', money:true, default:0 },
+      { key:'net', label:'Net (Auto)', type:'readonly', money:true, default:0, section:'4 · Final' },
+      { key:'status', label:'Status', type:'select', options:['Draft','Active','Archived'], default:'Active' }
+    ],
+    columns:['staffName','effectiveFrom','basic','gross','tds','net','status'],
+    computedFields:[
+      { field:'gross', deps:['basic','hra','allowances'], fn:v=>(Number(v.basic)||0)+(Number(v.hra)||0)+(Number(v.allowances)||0) },
+      { field:'net', deps:['gross','pf','esic','professionalTax','tds'],
+        fn:v=>(Number(v.gross)||0)-(Number(v.pf)||0)-(Number(v.esic)||0)-(Number(v.professionalTax)||0)-(Number(v.tds)||0) }
+    ], stats:simpleStats
+  },
+  payslips: {
+    title:'Payslip Snapshots', icon:'fa-file-invoice-dollar', group:'Finance', collection:'payslips',
+    desc:'Finalize hone par salary lines freeze ho jati hain — baad me salary badle to purana payslip nahi badalta.',
+    readOnly:true,
+    fields:[
+      { key:'staffName', label:'Employee', type:'text', required:true },
+      { key:'month', label:'Month', type:'text', required:true },
+      { key:'basicSalary', label:'Basic', type:'number', money:true, default:0 },
+      { key:'paidDays', label:'Paid Days', type:'number', default:0 },
+      { key:'earnedBasic', label:'Earned Basic', type:'number', money:true, default:0 },
+      { key:'overtimePay', label:'Overtime', type:'number', money:true, default:0 },
+      { key:'allowances', label:'Allowances', type:'number', money:true, default:0 },
+      { key:'deductions', label:'Deductions', type:'number', money:true, default:0 },
+      { key:'loanDeduction', label:'Loan EMI', type:'number', money:true, default:0 },
+      { key:'adjustment', label:'Adjustment', type:'number', money:true, default:0 },
+      { key:'netSalary', label:'Net Salary', type:'number', money:true, default:0 },
+      { key:'frozenOn', label:'Frozen On', type:'text' },
+      { key:'source', label:'Source', type:'text' },
+      { key:'status', label:'Status', type:'select', options:['Frozen'], default:'Frozen' }
+    ], columns:['staffName','month','earnedBasic','deductions','netSalary','frozenOn','status'], stats:simpleStats
+  },
+  payrolllocks: {
+    title:'Attendance Cutoff Lock', icon:'fa-lock', group:'Finance', collection:'payroll_locks',
+    desc:'Month lock karte hi ESS/HR us period ki backdated leave, time add aur regularization nahi badal sakte.',
+    fields:[
+      { key:'month', label:'Salary Month (YYYY-MM)', type:'month', default:'month', required:true, wide:true },
+      { key:'locked', label:'Locked', type:'select', options:['Yes','No'], default:'Yes' },
+      { key:'lockedBy', label:'Locked By', type:'text' },
+      { key:'remark', label:'Remark', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Active','Inactive'], default:'Active' }
+    ], columns:['month','locked','lockedBy','lockedOn','status'], stats:simpleStats
+  },
+  punchlogs: {
+    title:'Raw Punch Logs', icon:'fa-fingerprint', group:'HR Operations', collection:'punch_logs',
+    desc:'Biometric / webhook / mobile se aaye raw punches — attendance engine ka input.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'punchTime', label:'Punch Time', type:'text', default:'today' },
+      { key:'direction', label:'Direction', type:'select', options:['IN','OUT'], default:'IN' },
+      { key:'deviceId', label:'Device / Source ID', type:'text' },
+      { key:'source', label:'Source', type:'select', options:['Biometric','Web','Mobile','Webhook'], default:'Biometric' },
+      { key:'latitude', label:'Latitude', type:'number' },
+      { key:'longitude', label:'Longitude', type:'number' },
+      { key:'status', label:'Status', type:'select', options:['Pending','Processed','Rejected'], default:'Pending' }
+    ], columns:['staffName','punchTime','direction','deviceId','source','status'], stats:simpleStats
+  },
+
+  /* ---------- Expenses, Helpdesk & Governance (Plan §2A8 / §6) ---------- */
+  expenses: {
+    title:'Expense Claims', icon:'fa-receipt', group:'Finance', collection:'expense_claims',
+    desc:'Reimbursement claims with receipt reference — manager/HR approval ke baad payroll me adjust.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'claimType', label:'Claim Type', type:'select', options:['Travel','Medical','Internet','Office','Other'], default:'Travel' },
+      { key:'claimDate', label:'Claim Date', type:'date', default:'today' },
+      { key:'amount', label:'Amount (Rs)', type:'number', money:true, default:0 },
+      { key:'receiptRef', label:'Receipt / Document Ref', type:'text', wide:true },
+      { key:'reason', label:'Reason', type:'textarea', wide:true },
+      { key:'status', label:'Status', type:'select', options:['Pending','Approved','Rejected','Paid'], default:'Pending' }
+    ], columns:['staffName','claimType','claimDate','amount','status'],
+    hooks:{ 'status:Approved':'expenseApproved' }, stats:simpleStats
+  },
+  tickets: {
+    title:'HR Helpdesk', icon:'fa-ticket', group:'HR Operations', collection:'helpdesk_tickets',
+    desc:'HR / Payroll / IT tickets with priority aur SLA tracking.',
+    fields:[
+      { key:'staffName', label:'Employee', type:'staff', required:true },
+      { key:'category', label:'Category', type:'select', options:['HR','Payroll','IT','Admin'], default:'HR' },
+      { key:'subject', label:'Subject', type:'text', required:true, wide:true },
+      { key:'description', label:'Description', type:'textarea', wide:true },
+      { key:'priority', label:'Priority', type:'select', options:['Low','Medium','High','Urgent'], default:'Medium' },
+      { key:'slaHours', label:'SLA (hours)', type:'number', default:48 },
+      { key:'raisedOn', label:'Raised On', type:'date', default:'today' },
+      { key:'status', label:'Status', type:'select', options:['Open','In Progress','Resolved','Closed'], default:'Open' }
+    ], columns:['staffName','category','subject','priority','slaHours','status'], stats:simpleStats
+  },
+  auditlogs: {
+    title:'Audit Trail', icon:'fa-shield-halved', group:'Insights', collection:'audit_logs',
+    desc:'Har login, save, approve aur archive ka who/what/when record — badla nahi jata.',
+    readOnly:true,
+    fields:[
+      { key:'actor', label:'Actor', type:'text', required:true },
+      { key:'action', label:'Action', type:'text', required:true },
+      { key:'collection', label:'Collection', type:'text' },
+      { key:'recordId', label:'Record ID', type:'text', wide:true },
+      { key:'summary', label:'Summary', type:'text', wide:true },
+      { key:'before', label:'Before', type:'textarea', wide:true },
+      { key:'after', label:'After', type:'textarea', wide:true },
+      { key:'scope', label:'Scope', type:'text' },
+      { key:'at', label:'At', type:'text' }
+    ], columns:['actor','action','collection','recordId','summary','at'], stats:simpleStats
+  }
+};
+
+function TODAY() {
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function THIS_MONTH() {
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+
+
+/* AAQ HRMS — Firebase data layer (CRUD + realtime) */
+
+const app = getApps().length ? getApp() : initializeApp(FIREBASE_CONFIG);
+const db = getFirestore(app);
+
+function ref(name) { return collection(db, name); }
+
+async function list(name) {
+  const snap = await getDocs(ref(name));
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+function watch(name, cb, onErr) {
+  return onSnapshot(ref(name),
+    snap => cb(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+    err => { if (onErr) onErr(err); }
+  );
+}
+
+async function create(name, data) {
+  const payload = { ...data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+  const r = await addDoc(ref(name), payload);
+  return r.id;
+}
+
+async function update(name, id, data) {
+  await updateDoc(doc(db, name, id), { ...data, updatedAt: serverTimestamp() });
+}
+
+/* Deterministic ID — duplicate records kabhi nahi banenge */
+async function get(name, id) {
+  const snap = await getDoc(doc(db, name, id));
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+}
+async function upsert(name, id, data) {
+  await setDoc(doc(db, name, id), { ...data, updatedAt: serverTimestamp() }, { merge: true });
+  return id;
+}
+
+/* Data layer me delete nahi — record hamesha Archive (status:'Archived', active:false) hota hai */
+
+async function findAdmins(email) {
+  const snap = await getDocs(ref('admins'));
+  return snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.email === email);
+}
+
+async function ping() {
+  await getDocs(ref('staffs'));
+  return true;
+}
+
+
+const { CARD_SESSION, ESS_VIEW_FLAG, isEssView, setEssView, getCardSession, isAdminSession, esc, normalizeCard, qrSrc, cardMarkup, findCardSubject } = (() => {
+/* AAQ HRMS — shared ID Card markup + session helpers.
+   Used by the in-app ID Card view and both standalone card pages. */
+
+const CARD_SESSION = 'aaq_hrms_user_v2';
+const ESS_VIEW_FLAG = 'aaq_hrms_view_as_ess';
+
+function isEssView() { return localStorage.getItem(ESS_VIEW_FLAG) === '1'; }
+function setEssView(on) { localStorage.setItem(ESS_VIEW_FLAG, on ? '1' : '0'); }
+
+/* applyEssView=true → ADMIN bhi ESS chip click karne par apna card dekhe */
+function getCardSession(applyEssView = false) {
+  let s;
+  try { s = JSON.parse(localStorage.getItem(CARD_SESSION) || 'null'); }
+  catch (e) { s = null; }
+  if (s && applyEssView && isEssView()) return { ...s, role: 'ESS' };
+  return s;
+}
+
+function isAdminSession(s) {
+  const role = String(s?.role || '').toUpperCase();
+  return ['ADMIN', 'HR', 'HRMS', 'SUPERADMIN'].includes(role) ||
+    ['hr.admin@aaq.com', 'admin@aaq.com', 'aaqsolutioninfoteam@gmail.com']
+      .includes(String(s?.email || '').toLowerCase());
+}
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
+  ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+function rawDate(v) {
+  if (!v) return '';
+  if (typeof v.toDate === 'function') { try { return rawDate(v.toDate()); } catch(e) { return ''; } }
+  if (v instanceof Date) return v.toISOString().slice(0,10);
+  return String(v);
+}
+function niceDate(v) {
+  const s = rawDate(v);
+  if (!s) return '—';
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? s.slice(0, 16) : d.toLocaleDateString('en-GB');
+}
+function inputDate(v) {
+  const s = rawDate(v);
+  return s ? s.slice(0,10) : '';
+}
+function shortId(v) {
+  return String(v || '').replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase();
+}
+function plusYears(v, years=2) {
+  const s = rawDate(v) || TODAY();
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return '—';
+  d.setFullYear(d.getFullYear() + years);
+  return d.toISOString().slice(0,10);
+}
+
+function normalizeCard(row = {}, opts = {}) {
+  const name = row.staffName || row.candidateName || row.name || 'Employee';
+  const status = row.status || 'Active';
+  const provisional = !!row.__provisional || opts.provisional;
+  const initial = name.trim().split(/\s+/).slice(0,2).map(w => w[0] || '').join('').toUpperCase() || 'AAQ';
+  return {
+    id: row.id || row.staffId || '',
+    name,
+    role: row.position || row.designation || 'Employee',
+    department: row.department || 'HRMS',
+    employeeId: row.idCardNumber || row.staffId || shortId(row.id) || 'AAQ-0001',
+    phone: row.phone || row.mobile || '—',
+    email: row.email || '—',
+    joining: niceDate(row.joiningDate || row.issueDate),
+    issued: niceDate(row.issueDate || row.joiningDate || TODAY()),
+    valid: niceDate(row.returnDate || row.validUntil || plusYears(row.joiningDate || TODAY())),
+    issueInput: inputDate(row.issueDate || row.joiningDate),
+    returnInput: inputDate(row.returnDate),
+    cardNumber: row.idCardNumber || '',
+    status,
+    provisional,
+    photo: row.photoURL || row.photoUrl || row.photo || row.image || '',
+    badge: provisional ? 'PROVISIONAL' : String(status).toUpperCase(),
+    badgeClass: provisional ? 'provisional' : /exit|inactive|terminat/i.test(status) ? 'exited' : '',
+    initial,
+    qrData: ['AAQ-HRMS', name, row.idCardNumber || shortId(row.id) || row.staffId || '', row.email || '']
+      .filter(Boolean).join('|')
+  };
+}
+
+/* Offline-safe QR fallback — external QR service fail ho jaye to bhi card print hota rahe */
+function qrFallback(data) {
+  let h = 2166136261;
+  for (let i=0; i<data.length; i++) h = Math.imul(h ^ data.charCodeAt(i), 16777619) >>> 0;
+  const n = 21, cell = 6, pad = 6, size = n*cell + pad*2;
+  const finder = (ox, oy) => {
+    let s = '';
+    for (let y=0; y<7; y++) for (let x=0; x<7; x++) {
+      const edge = x===0 || y===0 || x===6 || y===6;
+      const core = x>=2 && x<=4 && y>=2 && y<=4;
+      if (edge || core) s += `<rect x="${(ox+x)*cell+pad}" y="${(oy+y)*cell+pad}" width="${cell}" height="${cell}" fill="#0F172A"/>`;
+    }
+    return s;
+  };
+  let rects = '';
+  for (let y=0; y<n; y++) for (let x=0; x<n; x++) {
+    const inFinder = (x<8&&y<8) || (x>12&&y<8) || (x<8&&y>12);
+    if (inFinder) continue;
+    h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0;
+    if ((h % 100) < 46) rects += `<rect x="${x*cell+pad}" y="${y*cell+pad}" width="${cell}" height="${cell}" fill="#0F172A"/>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="#fff"/>${finder(0,0)}${finder(14,0)}${finder(0,14)}${rects}</svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function qrSrc(data) {
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=1&data=' + encodeURIComponent(data);
+}
+
+/* One card markup for every surface. opts: { compact, edit, printTarget, provisional } */
+function cardMarkup(row = {}, opts = {}) {
+  const d = normalizeCard(row, opts);
+  const photo = d.photo
+    ? `<img src="${esc(d.photo)}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  const edit = opts.edit ? `
+    <div class="hcard-edit no-print">
+      <div><label>Card Number</label><input data-card-field="idCardNumber" value="${esc(d.cardNumber)}" placeholder="AAQ-001"></div>
+      <div><label>Issue Date</label><input type="date" data-card-field="issueDate" value="${esc(d.issueInput)}"></div>
+      <div><label>Return Date</label><input type="date" data-card-field="returnDate" value="${esc(d.returnInput)}"></div>
+      <div class="hcard-actions">
+        <button class="hcard-btn primary" data-card-save>Save to Firestore</button>
+        <button class="hcard-btn light" data-card-print>Print Card</button>
+      </div>
+    </div>` : '';
+  return `
+  <article class="hcard ${opts.compact ? 'compact' : ''} ${opts.printTarget ? 'print-target' : ''}"
+    data-card-id="${esc(d.id)}" data-card-name="${esc(d.name)}">
+    <div class="hcard-strip"></div>
+    <div class="hcard-head">
+      <div class="hcard-brand">
+        <div class="hcard-mark">AAQ</div>
+        <div><b>AAQ SOLUTIONS</b><span>EMPLOYEE IDENTITY CARD</span></div>
+      </div>
+      <div class="hcard-badge ${esc(d.badgeClass)}">${esc(d.badge)}</div>
+    </div>
+    <div class="hcard-body">
+      <div class="hcard-photo">${photo}<div class="hcard-initial" style="${d.photo ? '' : 'display:flex'}">${esc(d.initial)}</div></div>
+      <div class="hcard-info">
+        <div class="hcard-name">${esc(d.name)}</div>
+        <div class="hcard-role">${esc(d.role)}</div>
+        <div class="hcard-fields">
+          <div class="hcard-field"><span>Employee ID</span><b>${esc(d.employeeId)}</b></div>
+          <div class="hcard-field"><span>Department</span><b>${esc(d.department)}</b></div>
+          <div class="hcard-field"><span>Joining Date</span><b>${esc(d.joining)}</b></div>
+          <div class="hcard-field"><span>Phone</span><b>${esc(d.phone)}</b></div>
+          <div class="hcard-field"><span>Email</span><b>${esc(d.email)}</b></div>
+          <div class="hcard-field"><span>Status</span><b>${esc(d.status)}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="hcard-foot">
+      <div class="hcard-qr"><img src="${esc(qrSrc(d.qrData))}" alt="QR"
+        onerror="this.onerror=null;this.src='${qrFallback(d.qrData).replace(/'/g, '%27')}'"></div>
+      <div class="hcard-valid">Issued: <b>${esc(d.issued)}</b><br>Valid till: <b>${esc(d.valid)}</b><br>
+        <span>Scan for AAQ HRMS identity</span></div>
+      <div class="hcard-sign"><i></i>Authorised</div>
+    </div>
+    ${edit}
+  </article>`;
+}
+
+/* Session/URL se card ka subject nikalna — ESS apna, admin ?id= se kisi bhi employee ka */
+function findCardSubject(session, staffs = [], offers = [], params = new URLSearchParams(location.search), opts = {}) {
+  const email = String(session?.email || '').toLowerCase();
+  const staffId = String(session?.staffId || '');
+  const byId = params.get('id') || params.get('staff') || params.get('staffId') || '';
+  const byEmail = params.get('email') || '';
+  const byName = params.get('name') || '';
+
+  if (byId) {
+    const s = staffs.find(x => x.id === byId || x.staffId === byId || x.idCardNumber === byId);
+    if (s) return s;
+    const o = offers.find(x => x.id === byId || x.email?.toLowerCase() === byId.toLowerCase());
+    if (o) return { ...o, __provisional: true };
+  }
+  if (byEmail) {
+    const s = staffs.find(x => (x.email || '').toLowerCase() === byEmail.toLowerCase());
+    if (s) return s;
+    const o = offers.find(x => (x.email || '').toLowerCase() === byEmail.toLowerCase());
+    if (o) return { ...o, __provisional: true };
+  }
+  if (byName) {
+    const s = staffs.find(x => x.staffName === byName) || offers.find(x => x.candidateName === byName);
+    if (s) return { ...s, __provisional: s.__provisional || !staffs.some(y => y.staffName === byName) };
+  }
+  if (email) {
+    const s = staffs.find(x => (x.email || '').toLowerCase() === email);
+    if (s) return s;
+    const o = offers.find(x => (x.email || '').toLowerCase() === email);
+    if (o) return { ...o, __provisional: true };
+  }
+  if (staffId) {
+    const s = staffs.find(x => x.id === staffId || x.staffId === staffId);
+    if (s) return s;
+  }
+  if (session?.name) {
+    const s = staffs.find(x => x.staffName === session.name);
+    if (s) return s;
+    const o = offers.find(x => x.candidateName === session.name);
+    if (o) return { ...o, __provisional: true };
+  }
+  /* Admin ne ESS chip dabaya ho to uska apna card bana diya jata hai */
+  if (opts.synthetic && session) {
+    return { id:'HR-ADMIN', staffName:session.name || 'HR Admin', email:session.email || '',
+      phone:'—', department:'HR', position:'HR Administrator', joiningDate:'2026-01-01',
+      status:'Active', __synthetic:true };
+  }
+  return null;
+}
+
+return { CARD_SESSION, ESS_VIEW_FLAG, isEssView, setEssView, getCardSession, isAdminSession, esc, normalizeCard, qrSrc, cardMarkup, findCardSubject };
+})();
+
+
+  const host = document.getElementById('cardHost');
+  const toastEl = document.getElementById('cardToast');
+  const rawSession = getCardSession();
+  const session = getCardSession(true);
+  const admin = isAdminSession(rawSession);
+  const essMode = !admin || isEssView();
+  let staffs = [], offers = [], loadErr = '';
+
+  function toast(msg, err=false) {
+    toastEl.textContent = msg;
+    toastEl.className = 'card-toast show' + (err ? ' err' : '');
+    setTimeout(() => toastEl.className = 'card-toast', 2600);
+  }
+  function gate(title, text, btn=true) {
+    host.innerHTML = `<div class="card-gate"><i class="fa-solid fa-id-card fa-2x" style="color:#4F46E5"></i>
+      <h2 style="margin-top:14px">${esc(title)}</h2><p>${esc(text)}</p>
+      ${btn ? `<a class="card-page-btn primary" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> HRMS Login</a>` : ''}</div>`;
+  }
+  function render() {
+    if (!session) return gate('Login zaroori hai', 'Pehle AAQ HRMS me login karein, phir apna ID card yahan dekhein.');
+    if (loadErr) return gate('Data load nahi hua', loadErr);
+
+    const params = (admin && !essMode) ? new URLSearchParams(location.search) : new URLSearchParams();
+    const subject = findCardSubject(session, staffs, offers, params, { synthetic: admin && essMode });
+    const picker = admin && !essMode && staffs.length ? `
+      <div class="card-toolbar no-print">
+        <i class="fa-solid fa-users" style="color:#4F46E5"></i>
+        <select id="cardPicker"><option value="">Employee select karein...</option>
+          ${staffs.map(s => `<option value="${esc(s.id)}" ${subject?.id===s.id?'selected':''}>${esc(s.staffName)} · ${esc(s.department||'')}</option>`).join('')}
+        </select>
+        <span class="hint">${staffs.length} employees · live Firestore</span>
+      </div>` : '';
+    const bindPicker = () => document.getElementById('cardPicker')?.addEventListener('change', e => {
+      if (!e.target.value) return;
+      const url = new URL(location.href);
+      url.searchParams.set('id', e.target.value);
+      location.href = url.toString();
+    });
+
+    if (!subject && admin && !essMode) {
+      host.innerHTML = `${picker}<div class="card-empty"><i class="fa-solid fa-id-card fa-2x" style="color:#94A3B8"></i>
+        <h2 style="margin-top:12px">Employee select karein</h2>
+        <p>Opar dropdown se employee chunein — uska card yahin dikhega.</p></div>`;
+      bindPicker();
+      return;
+    }
+    if (!subject) return gate('Employee record nahi mila', 'Aapke email se abhi koi staff/offer record nahi mila. HR se sampark karein.');
+
+    host.innerHTML = `${picker}
+      <div class="card-grid">${cardMarkup(subject, { printTarget:true })}</div>
+      <div class="card-page-actions no-print" style="justify-content:center;margin-top:20px">
+        <button class="card-page-btn primary" id="printCard"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+        <a class="card-page-btn" href="login.html"><i class="fa-solid fa-house"></i> HRMS Dashboard</a>
+      </div>`;
+
+    document.getElementById('printCard')?.addEventListener('click', () => window.print());
+    bindPicker();
+  }
+
+  watch('staffs', data => { staffs = data; render(); }, err => { loadErr = err.message || 'Firestore error'; render(); });
+  watch('offers', data => { offers = data; render(); });
+  Promise.all([list('staffs'), list('offers')]).then(([s,o]) => { staffs = s; offers = o; render(); }).catch(()=>{});
+
+</script>
+</body>
+</html>
